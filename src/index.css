@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply scroll-smooth bg-sand text-ink antialiased; }
+  body { @apply font-sans; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  ::selection { background: #e5f0eb; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-clay; }
+  img { @apply bg-sand-100; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  /* buttons: every one has a hover, focus and press state */
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply btn bg-clay text-white shadow-card hover:bg-clay-600 hover:shadow-lift; }
+  .btn-dark { @apply btn bg-ink text-sand shadow-card hover:bg-ink-700 hover:shadow-lift; }
+  .btn-ghost { @apply btn border border-sand-200 bg-white text-ink shadow-card hover:border-ink/20 hover:bg-sand-100; }
+  .btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply px-3.5 py-1.5 text-[13px]; }
+
+  /* forms */
+  .input { @apply w-full rounded-xl border border-sand-200 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-300 transition duration-200 hover:border-ink/25 focus:border-clay focus:outline-none focus:ring-4 focus:ring-clay/15 disabled:bg-sand-100 disabled:text-ink-500; }
+  select.input { @apply cursor-pointer pr-8; }
+  .label { @apply mb-1.5 block text-[13px] font-medium text-ink-700; }
+
+  /* surfaces */
+  .card { @apply rounded-2xl border border-sand-200 bg-white shadow-card; }
+  .card-hover { @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:border-ink/15 hover:shadow-lift; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-clay; }
+
+  /* dashboards */
+  .side-link { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-500 transition-all duration-200 hover:bg-ink/5 hover:text-ink; }
+  .side-link-active { @apply bg-clay-100 font-medium text-clay hover:bg-clay-100 hover:text-clay; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
